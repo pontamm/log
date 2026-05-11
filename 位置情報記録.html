@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GPS記録くん</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h2>GPSデータを保存</h2>
+  <button onclick="getLocation()">現在地を送信する</button>
+  <p id="status"></p>
+
+  <script>
+    function getLocation() {
+      const status = document.getElementById("status");
+      if (!navigator.geolocation) {
+        status.innerText = "GPS非対応のブラウザです";
+        return;
+      }
+      status.innerText = "取得中...";
+      
+      // スマホのGPSを取得
+      navigator.geolocation.getCurrentPosition((position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        
+        // GASへデータを送信
+　　　　 const url = "https://script.google.com/macros/s/AKfycbzrWvOkwqyq5nNLrUH54iu3UK53ySQIhSwlLkY9LObmoZF1bRoU56hE58W8NT92QvqS/exec lat=" + lat + "&lng=" + lng;
+        fetch(url, { mode: 'no-cors' }) // 送信のみ
+          .then(() => { status.innerText = "保存に成功しました！ (" + lat + ", " + lng + ")"; })
+          .catch(() => { status.innerText = "送信エラー"; });
+      });
+    }
+  </script>
+</body>
+</html>
